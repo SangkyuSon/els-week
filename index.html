@@ -15,11 +15,11 @@ input[type=number]{width:72px;font-size:16px;padding:5px 6px;border:1px solid #c
 #side h1{font-size:16px}#side .sub{margin-bottom:4px}
 @media(max-width:900px){#wrap{grid-template-columns:minmax(0,1fr);padding:8px}#plot{height:min(560px,105vw)}}
 </style></head><body>
-<div id="wrap"><div id="main"><h1>12/14 16시 ~ 12/21 16시 청약 ELS</h1><div class="sub">갱신 2026-12-21 04:18 (한국 시간), 가격은 2026-12-18 종가까지. </div>
+<div id="wrap"><div id="main"><h1>ELS:: 12/14~12/21</h1>
 <div class="bar"><button class="chip" id="c_idx"><i style="background:#257de0"></i>지수형</button><button class="chip" id="c_stk"><i style="background:#e0352b"></i>종목형</button>
 <button class="chip" id="c_K"><i style="background:#191919"></i>키움 ●</button><button class="chip" id="c_N"><i style="background:#191919;border-radius:2px;transform:rotate(45deg)"></i>NH ◆</button></div>
-<div class="bar">과거 <input id="y0" type="number" min="1990" max="2030" value="2004">년 ~ <input id="y1" type="number" min="1990" max="2030" value="2023">년</div>
-<div class="bar">종목형 <input id="ns" type="number" min="0" max="30" value="2"> : 지수형 <input id="ni" type="number" min="0" max="30" value="1"></div>
+<div class="bar">과거 <input id="y0" type="number" min="1990" max="2030" value="2021">년 ~ <input id="y1" type="number" min="1990" max="2030" value="2023">년</div>
+<details class="bar"><summary>세부사항</summary><div class="bar">고르는 수 종목형 <input id="ns" type="number" min="0" max="30" value="2"> : 지수형 <input id="ni" type="number" min="0" max="30" value="1"></div><div class="sub">갱신 2026-12-21 04:18 (한국 시간), 가격은 2026-12-18 종가까지. </div></details>
 <div id="plot"></div></div>
 <div id="side"><h1 id="ttl"></h1><div class="sub" id="desc"></div><div id="pxplots"></div></div></div>
 <script>/**
@@ -3677,8 +3677,8 @@ function show(p){if(!p)return;
  const box=$('pxplots');box.innerHTML='';
  p.unds.forEach(u=>{const dv=document.createElement('div');dv.style.height='165px';box.appendChild(dv);
   const ln=(y,c)=>({type:'line',xref:'paper',x0:0,x1:1,y0:y,y1:y,line:{color:c,width:1,dash:'dot'}});
-  const sh=[ln(u.last*kiPct/100,'#191919')];if(ac1)sh.push(ln(u.last*ac1[2]/100,col));
-  const an=[{xref:'paper',x:1,y:u.last*kiPct/100,text:'낙인 '+kiPct+'%',showarrow:false,xanchor:'right',yanchor:'bottom',font:{size:10,color:'#191919'}}];if(ac1)an.push({xref:'paper',x:1,y:u.last*ac1[2]/100,text:'조기상환 '+ac1[2]+'%',showarrow:false,xanchor:'right',yanchor:'bottom',font:{size:10,color:col}});
+  const f=x=>x>=1000?Math.round(x).toLocaleString():x.toFixed(2);const sh=[ln(u.last*kiPct/100,'#191919')];if(ac1)sh.push(ln(u.last*ac1[2]/100,col));
+  const an=[{xref:'paper',x:1,y:u.last*kiPct/100,text:`낙인선 ${kiPct}% · ${f(u.last*kiPct/100)}  한 종목이라도 이 아래로 가면 손실 위험`,showarrow:false,xanchor:'right',yanchor:'bottom',bgcolor:'rgba(255,255,255,.85)',font:{size:10,color:'#191919'}}];if(ac1)an.push({xref:'paper',x:1,y:u.last*ac1[2]/100,text:`조기상환선 ${ac1[2]}% · ${f(u.last*ac1[2]/100)}  ${Math.round(ac1[1]/30.4)}개월 뒤 모두 이 위면 상환`,showarrow:false,xanchor:'right',yanchor:'bottom',bgcolor:'rgba(255,255,255,.85)',font:{size:10,color:col}});
   Plotly.newPlot(dv,[{x:u.dates,y:u.px,type:'scatter',mode:'lines',line:{color:col,width:1.5},hovertemplate:'%{x}<br>%{y:,.2f}<extra></extra>'}],
    {margin:{l:50,r:8,t:20,b:22},title:{text:`${u.name} ${u.last.toLocaleString()} (고점 대비 ${u.from_hi}%)`,font:{size:11},x:0},
     shapes:sh,annotations:an,xaxis:{gridcolor:'#f2f2f2',fixedrange:true},yaxis:{gridcolor:'#f2f2f2',rangemode:'tozero',fixedrange:true},font:{size:10}},{displayModeBar:false,responsive:true});});
