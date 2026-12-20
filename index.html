@@ -3678,9 +3678,10 @@ function show(p){if(!p)return;
  p.unds.forEach(u=>{const dv=document.createElement('div');dv.style.height='165px';box.appendChild(dv);
   const ln=(y,c)=>({type:'line',xref:'paper',x0:0,x1:1,y0:y,y1:y,line:{color:c,width:1,dash:'dot'}});
   const sh=[ln(u.last*kiPct/100,'#191919')];if(ac1)sh.push(ln(u.last*ac1[2]/100,col));
+  const an=[{xref:'paper',x:1,y:u.last*kiPct/100,text:'낙인 '+kiPct+'%',showarrow:false,xanchor:'right',yanchor:'bottom',font:{size:10,color:'#191919'}}];if(ac1)an.push({xref:'paper',x:1,y:u.last*ac1[2]/100,text:'조기상환 '+ac1[2]+'%',showarrow:false,xanchor:'right',yanchor:'bottom',font:{size:10,color:col}});
   Plotly.newPlot(dv,[{x:u.dates,y:u.px,type:'scatter',mode:'lines',line:{color:col,width:1.5},hovertemplate:'%{x}<br>%{y:,.2f}<extra></extra>'}],
    {margin:{l:50,r:8,t:20,b:22},title:{text:`${u.name} ${u.last.toLocaleString()} (고점 대비 ${u.from_hi}%)`,font:{size:11},x:0},
-    shapes:sh,xaxis:{gridcolor:'#f2f2f2',fixedrange:true},yaxis:{gridcolor:'#f2f2f2',rangemode:'tozero',fixedrange:true},font:{size:10}},{displayModeBar:false,responsive:true});});
+    shapes:sh,annotations:an,xaxis:{gridcolor:'#f2f2f2',fixedrange:true},yaxis:{gridcolor:'#f2f2f2',rangemode:'tozero',fixedrange:true},font:{size:10}},{displayModeBar:false,responsive:true});});
 }
 for(const k of ['idx','stk','K','N'])$('c_'+k).addEventListener('click',()=>{st[k]=!st[k];render();});
 for(const id of ['y0','y1','ns','ni'])$(id).addEventListener('input',render);
